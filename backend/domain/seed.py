@@ -23,3 +23,8 @@ def seed(conn):
                            [(f"REF-{group}-{i}", rng.uniform(.20,.65),
                              [min(1.0,max(0.0,k+rng.uniform(-.025,.025))) for k in vec],group)
                             for group,vec in examples.items() for i in range(24)])
+    # 库里仅有的一对备用片（左右各一），三班同借
+    conn.execute(
+        "INSERT INTO spare_piece_sets(code,left_piece,right_piece) "
+        "VALUES ('SPARE-PAIR-1','SPARE-L-1','SPARE-R-1') ON CONFLICT DO NOTHING"
+    )
